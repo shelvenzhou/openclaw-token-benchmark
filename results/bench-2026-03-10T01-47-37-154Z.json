@@ -1,0 +1,750 @@
+[
+  {
+    "scenario": "multi-turn",
+    "description": "Multi-turn conversation: 5 turns in one session, measuring history growth",
+    "sessionKey": "agent:main:bench-token-usage-multi-turn-1773107189589",
+    "agentResponse": {
+      "runId": "",
+      "status": "ok"
+    },
+    "usage": {
+      "sessionId": "c54dd60d-3b4f-4c89-9e8d-7cd463839fa2",
+      "sessionFile": "/opt/nvme/home/shelven/.openclaw/agents/main/sessions/c54dd60d-3b4f-4c89-9e8d-7cd463839fa2.jsonl",
+      "firstActivity": 1773107189800,
+      "lastActivity": 1773107255064,
+      "durationMs": 65264,
+      "activityDates": [
+        "2026-03-10"
+      ],
+      "dailyBreakdown": [
+        {
+          "date": "2026-03-10",
+          "tokens": 63786,
+          "cost": 0.0665115
+        }
+      ],
+      "dailyMessageCounts": [
+        {
+          "date": "2026-03-10",
+          "total": 10,
+          "user": 5,
+          "assistant": 5,
+          "toolCalls": 0,
+          "toolResults": 0,
+          "errors": 0
+        }
+      ],
+      "dailyLatency": [
+        {
+          "date": "2026-03-10",
+          "count": 5,
+          "avgMs": 11317.4,
+          "p95Ms": 30621,
+          "minMs": 2856,
+          "maxMs": 30621
+        }
+      ],
+      "dailyModelUsage": [
+        {
+          "date": "2026-03-10",
+          "provider": "openai",
+          "model": "gpt-5.1-codex",
+          "tokens": 63786,
+          "cost": 0.0665115,
+          "count": 5
+        }
+      ],
+      "messageCounts": {
+        "total": 10,
+        "user": 5,
+        "assistant": 5,
+        "toolCalls": 0,
+        "toolResults": 0,
+        "errors": 0
+      },
+      "modelUsage": [
+        {
+          "provider": "openai",
+          "model": "gpt-5.1-codex",
+          "count": 5,
+          "totals": {
+            "input": 6214,
+            "output": 5220,
+            "cacheRead": 52352,
+            "cacheWrite": 0,
+            "totalTokens": 63786,
+            "totalCost": 0.0665115,
+            "inputCost": 0.007767500000000001,
+            "outputCost": 0.0522,
+            "cacheReadCost": 0.0065439999999999995,
+            "cacheWriteCost": 0,
+            "missingCostEntries": 0
+          }
+        }
+      ],
+      "latency": {
+        "count": 5,
+        "avgMs": 11317.4,
+        "p95Ms": 30621,
+        "minMs": 2856,
+        "maxMs": 30621
+      },
+      "input": 6214,
+      "output": 5220,
+      "cacheRead": 52352,
+      "cacheWrite": 0,
+      "totalTokens": 63786,
+      "totalCost": 0.0665115,
+      "inputCost": 0.007767500000000001,
+      "outputCost": 0.0522,
+      "cacheReadCost": 0.0065439999999999995,
+      "cacheWriteCost": 0,
+      "missingCostEntries": 0
+    },
+    "chatHistory": [
+      {
+        "role": "user",
+        "content": [
+          {
+            "type": "text",
+            "text": "Write a TypeScript function called `debounce` that takes a callback and a delay in ms, and returns a debounced version of that function."
+          }
+        ],
+        "timestamp": 1773107189798
+      },
+      {
+        "role": "assistant",
+        "content": [
+          {
+            "type": "thinking",
+            "thinking": "**Preparing to write TypeScript function**"
+          },
+          {
+            "type": "text",
+            "text": "[[reply_to_current]]Here’s a straightforward TypeScript debounce implementation:\n\n```ts\ntype Procedure<T extends unknown[]> = (...args: T) => void;\n\nexport function debounce<T extends unknown[]>(\n  fn: Procedure<T>,\n  delay: number\n): Procedure<T> {\n  let timeoutId: ReturnType<typeof setTimeout> | null = null;\n\n  return function debounced(this: unknown, ...args: T) {\n    if (timeoutId !== null) {\n      clearTimeout(timeoutId);\n    }\n\n    timeoutId = setTimeout(() => {\n      timeoutId = null;\n      fn.apply(this, args);\n    }, delay);\n  };\n}\n```\n\n- Subsequent calls within the `delay` window reset the timer.\n- Keeps `this` binding from the debounced caller via `apply`.\n- Uses a generic tuple to preserve argument types.",
+            "textSignature": "msg_098023514f074f800069af77f7a4f881938967552a9b048acc"
+          }
+        ],
+        "api": "openai-responses",
+        "provider": "openai",
+        "model": "gpt-5.1-codex",
+        "stopReason": "stop",
+        "timestamp": 1773107189800
+      },
+      {
+        "role": "user",
+        "content": [
+          {
+            "type": "text",
+            "text": "Good, but can you add a `leading` option so it fires on the leading edge instead of the trailing edge? Also add proper TypeScript generics so the return type matches the input function."
+          }
+        ],
+        "timestamp": 1773107194868
+      },
+      {
+        "role": "assistant",
+        "content": [
+          {
+            "type": "thinking",
+            "thinking": "**Determining task complexity**"
+          },
+          {
+            "type": "text",
+            "text": "[[reply_to_current]]Sure—here’s an updated version with a `leading` option and proper typing so the return type matches the input callback:\n\n```ts\ntype AnyFn = (...args: any[]) => any;\n\ninterface DebounceOptions {\n  leading?: boolean;\n}\n\nexport function debounce<F extends AnyFn>(\n  fn: F,\n  delay: number,\n  options: DebounceOptions = {}\n): F {\n  const { leading = false } = options;\n  let timeoutId: ReturnType<typeof setTimeout> | null = null;\n  let hasInvokedLeading = false;\n\n  const debounced = function (this: ThisParameterType<F>, ...args: Parameters<F>): ReturnType<F> | void {\n    if (timeoutId !== null) {\n      clearTimeout(timeoutId);\n    }\n\n    const invoke = () => {\n      timeoutId = null;\n      hasInvokedLeading = false;\n      return fn.apply(this, args);\n    };\n\n    if (leading && !hasInvokedLeading) {\n      hasInvokedLeading = true;\n      return fn.apply(this, args);\n    }\n\n    timeoutId = setTimeout(invoke, delay);\n  };\n\n  return debounced as F;\n}\n```\n\n- `leading` defaults to `false` (trailing-edge behavior).\n- When `leading` is true, the first call fires immediately; subsequent calls within the delay are suppressed until the timer expires.\n- The function preserves the original callback’s `this`, parameter, and return types.",
+            "textSignature": "msg_098023514f074f800069af77fc37fc8193badf8b37c013a62e"
+          }
+        ],
+        "api": "openai-responses",
+        "provider": "openai",
+        "model": "gpt-5.1-codex",
+        "stopReason": "stop",
+        "timestamp": 1773107194870
+      },
+      {
+        "role": "user",
+        "content": [
+          {
+            "type": "text",
+            "text": "There's a bug — when `leading` is true and the function is called rapidly, it fires on every call instead of only the first. The timer should prevent re-firing until the delay has elapsed. Fix it."
+          }
+        ],
+        "timestamp": 1773107200333
+      },
+      {
+        "role": "assistant",
+        "content": [
+          {
+            "type": "thinking",
+            "thinking": "**Refining debounce leading/trailing logic**"
+          },
+          {
+            "type": "text",
+            "text": "[[reply_to_current]]Here’s a corrected version that blocks additional leading-edge invocations until the delay elapses:\n\n```ts\ntype AnyFn = (...args: any[]) => any;\n\ninterface DebounceOptions {\n  leading?: boolean;\n}\n\nexport function debounce<F extends AnyFn>(\n  fn: F,\n  delay: number,\n  options: DebounceOptions = {}\n): (...args: Parameters<F>) => ReturnType<F> {\n  const { leading = false } = options;\n  let timeoutId: ReturnType<typeof setTimeout> | null = null;\n  let lastArgs: Parameters<F> | null = null;\n  let lastThis: ThisParameterType<F> | null = null;\n\n  const debounced = function (\n    this: ThisParameterType<F>,\n    ...args: Parameters<F>\n  ): ReturnType<F> {\n    if (leading) {\n      if (timeoutId === null) {\n        timeoutId = setTimeout(() => {\n          timeoutId = null;\n        }, delay);\n\n        return fn.apply(this, args);\n      }\n\n      // During the wait window, ignore additional calls\n      return undefined as ReturnType<F>;\n    }\n\n    lastArgs = args;\n    lastThis = this;\n\n    if (timeoutId !== null) {\n      clearTimeout(timeoutId);\n    }\n\n    timeoutId = setTimeout(() => {\n      timeoutId = null;\n\n      if (lastArgs) {\n        fn.apply(lastThis, lastArgs);\n        lastArgs = lastThis = null;\n      }\n    }, delay);\n\n    return undefined as ReturnType<F>;\n  };\n\n  return debounced;\n}\n```\n\n- Leading mode now sets the timer only once per window, so subsequent rapid calls are ignored until the delay expires.\n- Trailing mode retains the classic “wait, then fire once” behavior with the latest arguments.\n- Generics preserve the original callback’s `this`, parameter, and return types.",
+            "textSignature": "msg_098023514f074f800069af781c564c8193850b810acae63810"
+          }
+        ],
+        "api": "openai-responses",
+        "provider": "openai",
+        "model": "gpt-5.1-codex",
+        "stopReason": "stop",
+        "timestamp": 1773107200335
+      },
+      {
+        "role": "user",
+        "content": [
+          {
+            "type": "text",
+            "text": "Now write unit tests for this using Vitest. Cover: basic trailing debounce, leading edge mode, cancel method, rapid calls, and that the correct arguments are forwarded."
+          }
+        ],
+        "timestamp": 1773107233113
+      },
+      {
+        "role": "assistant",
+        "content": [
+          {
+            "type": "thinking",
+            "thinking": "**Preparing unit tests for debounce cancel method**\n\nI’m planning to write Vitest unit tests for the debounce function, especially focusing on the cancel method even though it’s not currently implemented. I’ll set up tests to cover trailing calls, leading calls, and the cancel functionality using fake timers, and mention that the debounce implementation must expose a cancel method to properly clear timers as the user expects."
+          },
+          {
+            "type": "text",
+            "text": "[[reply_to_current]]Here’s a Vitest suite that exercises the behaviors you listed (it assumes `debounce` exposes a `cancel()` method that clears the pending timer):\n\n```ts\n// debounce.spec.ts\nimport { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';\nimport { debounce } from './debounce';\n\nvi.useFakeTimers();\n\ndescribe('debounce', () => {\n  let fn: ReturnType<typeof vi.fn>;\n\n  beforeEach(() => {\n    fn = vi.fn();\n  });\n\n  afterEach(() => {\n    vi.clearAllTimers();\n    vi.resetAllMocks();\n  });\n\n  it('fires once on the trailing edge with the latest arguments', () => {\n    const debounced = debounce(fn, 200);\n\n    debounced('first');\n    debounced('second');\n    debounced('third');\n\n    expect(fn).not.toHaveBeenCalled();\n\n    vi.advanceTimersByTime(199);\n    expect(fn).not.toHaveBeenCalled();\n\n    vi.advanceTimersByTime(1);\n    expect(fn).toHaveBeenCalledTimes(1);\n    expect(fn).toHaveBeenCalledWith('third');\n  });\n\n  it('fires immediately in leading mode and only once per window', () => {\n    const debounced = debounce(fn, 200, { leading: true });\n\n    debounced('first call');\n    expect(fn).toHaveBeenCalledTimes(1);\n    expect(fn).toHaveBeenCalledWith('first call');\n\n    debounced('ignored');\n    debounced('also ignored');\n    expect(fn).toHaveBeenCalledTimes(1);\n\n    vi.advanceTimersByTime(200);\n\n    debounced('after window');\n    expect(fn).toHaveBeenCalledTimes(2);\n    expect(fn).toHaveBeenLastCalledWith('after window');\n  });\n\n  it('supports rapid calls without extra executions', () => {\n    const debounced = debounce(fn, 100);\n\n    for (let i = 0; i < 10; i += 1) {\n      debounced(i);\n      vi.advanceTimersByTime(50); // always within the window\n    }\n\n    expect(fn).not.toHaveBeenCalled();\n\n    vi.advanceTimersByTime(100);\n    expect(fn).toHaveBeenCalledTimes(1);\n    expect(fn).toHaveBeenCalledWith(9);\n  });\n\n  it('can be cancelled before the timer elapses', () => {\n    const debounced = debounce(fn, 150);\n\n    debounced('pending');\n    expect(fn).not.toHaveBeenCalled();\n\n    debounced.cancel?.();\n    vi.advanceTimersByTime(150);\n\n    expect(fn).not.toHaveBeenCalled();\n  });\n\n  it('forwards the correct this context and arguments', () => {\n    const context = {\n      value: 41,\n      method: debounce(function (this: { value: number }, add: number) {\n        return this.value + add;\n      }, 100),\n    };\n\n    const spy = vi.spyOn(context, 'method');\n\n    const resultPromise = new Promise<number>((resolve) => {\n      spy.mockImplementation(function (this: typeof context, add: number) {\n        resolve(this.value + add);\n        return this.value + add;\n      });\n    });\n\n    context.method(1);\n    vi.advanceTimersByTime(100);\n\n    return resultPromise.then((result) => {\n      expect(result).toBe(42);\n    });\n  });\n});\n```\n\nKey points:\n\n- `vi.useFakeTimers()` keeps timing deterministic.\n- Trailing test ensures only the last arguments survive.\n- Leading test verifies the “fire once per window” behavior.\n- Rapid calls test ensures the timer resets properly.\n- Cancel test expects your `debounce` implementation to expose a `cancel()` method that clears the pending timer.\n- Final test checks that `this` and arguments are preserved/replayed correctly.",
+            "textSignature": "msg_098023514f074f800069af7828f28481938d8d7108f7e1ef20"
+          }
+        ],
+        "api": "openai-responses",
+        "provider": "openai",
+        "model": "gpt-5.1-codex",
+        "stopReason": "stop",
+        "timestamp": 1773107233116
+      },
+      {
+        "role": "user",
+        "content": [
+          {
+            "type": "text",
+            "text": "Add JSDoc comments to the debounce function with @param, @returns, @example tags. Also explain the time complexity and memory usage."
+          }
+        ],
+        "timestamp": 1773107249213
+      },
+      {
+        "role": "assistant",
+        "content": [
+          {
+            "type": "thinking",
+            "thinking": "**Preparing documentation explanation**"
+          },
+          {
+            "type": "text",
+            "text": "[[reply_to_current]]Here’s the debounced function with full JSDoc plus complexity/memory notes:\n\n```ts\ntype AnyFn = (...args: any[]) => any;\n\ninterface DebounceOptions {\n  leading?: boolean;\n}\n\n/**\n * Creates a debounced version of a function that delays invocation until\n * after a specified wait period has elapsed since the last call. Optionally\n * fires on the leading edge instead of the trailing edge.\n *\n * @template F - The function type being debounced.\n * @param fn - The callback to debounce.\n * @param delay - The debounce interval in milliseconds.\n * @param options - Optional settings.\n * @param options.leading - If true, invoke on the leading edge (default: false).\n * @returns A debounced function with the same signature as `fn`.\n *\n * @example\n * const debouncedLog = debounce(console.log, 250);\n * window.addEventListener('resize', debouncedLog);\n *\n * @example\n * const leadingClick = debounce(handleClick, 500, { leading: true });\n * button.addEventListener('click', leadingClick);\n *\n * @description\n * Time complexity per call is O(1): the implementation performs constant-time\n * timer bookkeeping and stores only the latest arguments/context.\n * Memory usage is O(1): it retains a single timer ID plus the most recent\n * arguments/context needed for deferred execution.\n */\nexport function debounce<F extends AnyFn>(\n  fn: F,\n  delay: number,\n  options: DebounceOptions = {}\n): (...args: Parameters<F>) => ReturnType<F> {\n  const { leading = false } = options;\n  let timeoutId: ReturnType<typeof setTimeout> | null = null;\n  let lastArgs: Parameters<F> | null = null;\n  let lastThis: ThisParameterType<F> | null = null;\n\n  const debounced = function (\n    this: ThisParameterType<F>,\n    ...args: Parameters<F>\n  ): ReturnType<F> {\n    if (leading) {\n      if (timeoutId === null) {\n        timeoutId = setTimeout(() => {\n          timeoutId = null;\n        }, delay);\n\n        return fn.apply(this, args);\n      }\n\n      return undefined as ReturnType<F>;\n    }\n\n    lastArgs = args;\n    lastThis = this;\n\n    if (timeoutId !== null) {\n      clearTimeout(timeoutId);\n    }\n\n    timeoutId = setTimeout(() => {\n      timeoutId = null;\n\n      if (lastArgs) {\n        fn.apply(lastThis, lastArgs);\n        lastArgs = lastThis = null;\n      }\n    }, delay);\n\n    return undefined as ReturnType<F>;\n  };\n\n  return debounced;\n}\n```",
+            "textSignature": "msg_098023514f074f800069af783382488193911939e2ef34c58d"
+          }
+        ],
+        "api": "openai-responses",
+        "provider": "openai",
+        "model": "gpt-5.1-codex",
+        "stopReason": "stop",
+        "timestamp": 1773107249215
+      }
+    ],
+    "durationMs": 67565,
+    "turns": [
+      {
+        "turn": 1,
+        "message": "Write a TypeScript function called `debounce` that takes a callback and a delay in ms, and returns a debounced version of that function.",
+        "usage": {
+          "sessionId": "c54dd60d-3b4f-4c89-9e8d-7cd463839fa2",
+          "sessionFile": "/opt/nvme/home/shelven/.openclaw/agents/main/sessions/c54dd60d-3b4f-4c89-9e8d-7cd463839fa2.jsonl",
+          "firstActivity": 1773107189800,
+          "lastActivity": 1773107192656,
+          "durationMs": 2856,
+          "activityDates": [
+            "2026-03-10"
+          ],
+          "dailyBreakdown": [
+            {
+              "date": "2026-03-10",
+              "tokens": 11189,
+              "cost": 0.005015750000000001
+            }
+          ],
+          "dailyMessageCounts": [
+            {
+              "date": "2026-03-10",
+              "total": 2,
+              "user": 1,
+              "assistant": 1,
+              "toolCalls": 0,
+              "toolResults": 0,
+              "errors": 0
+            }
+          ],
+          "dailyLatency": [
+            {
+              "date": "2026-03-10",
+              "count": 1,
+              "avgMs": 2856,
+              "p95Ms": 2856,
+              "minMs": 2856,
+              "maxMs": 2856
+            }
+          ],
+          "dailyModelUsage": [
+            {
+              "date": "2026-03-10",
+              "provider": "openai",
+              "model": "gpt-5.1-codex",
+              "tokens": 11189,
+              "cost": 0.005015750000000001,
+              "count": 1
+            }
+          ],
+          "messageCounts": {
+            "total": 2,
+            "user": 1,
+            "assistant": 1,
+            "toolCalls": 0,
+            "toolResults": 0,
+            "errors": 0
+          },
+          "modelUsage": [
+            {
+              "provider": "openai",
+              "model": "gpt-5.1-codex",
+              "count": 1,
+              "totals": {
+                "input": 1091,
+                "output": 242,
+                "cacheRead": 9856,
+                "cacheWrite": 0,
+                "totalTokens": 11189,
+                "totalCost": 0.005015750000000001,
+                "inputCost": 0.0013637500000000002,
+                "outputCost": 0.0024200000000000003,
+                "cacheReadCost": 0.001232,
+                "cacheWriteCost": 0,
+                "missingCostEntries": 0
+              }
+            }
+          ],
+          "latency": {
+            "count": 1,
+            "avgMs": 2856,
+            "p95Ms": 2856,
+            "minMs": 2856,
+            "maxMs": 2856
+          },
+          "input": 1091,
+          "output": 242,
+          "cacheRead": 9856,
+          "cacheWrite": 0,
+          "totalTokens": 11189,
+          "totalCost": 0.005015750000000001,
+          "inputCost": 0.0013637500000000002,
+          "outputCost": 0.0024200000000000003,
+          "cacheReadCost": 0.001232,
+          "cacheWriteCost": 0,
+          "missingCostEntries": 0
+        },
+        "durationMs": 5141
+      },
+      {
+        "turn": 2,
+        "message": "Good, but can you add a `leading` option so it fires on the leading edge instead of the trailing edge? Also add proper TypeScript generics so the return type matches the input function.",
+        "usage": {
+          "sessionId": "c54dd60d-3b4f-4c89-9e8d-7cd463839fa2",
+          "sessionFile": "/opt/nvme/home/shelven/.openclaw/agents/main/sessions/c54dd60d-3b4f-4c89-9e8d-7cd463839fa2.jsonl",
+          "firstActivity": 1773107189800,
+          "lastActivity": 1773107198182,
+          "durationMs": 8382,
+          "activityDates": [
+            "2026-03-10"
+          ],
+          "dailyBreakdown": [
+            {
+              "date": "2026-03-10",
+              "tokens": 22703,
+              "cost": 0.011190250000000002
+            }
+          ],
+          "dailyMessageCounts": [
+            {
+              "date": "2026-03-10",
+              "total": 4,
+              "user": 2,
+              "assistant": 2,
+              "toolCalls": 0,
+              "toolResults": 0,
+              "errors": 0
+            }
+          ],
+          "dailyLatency": [
+            {
+              "date": "2026-03-10",
+              "count": 2,
+              "avgMs": 3083.5,
+              "p95Ms": 3311,
+              "minMs": 2856,
+              "maxMs": 3311
+            }
+          ],
+          "dailyModelUsage": [
+            {
+              "date": "2026-03-10",
+              "provider": "openai",
+              "model": "gpt-5.1-codex",
+              "tokens": 22703,
+              "cost": 0.011190250000000002,
+              "count": 2
+            }
+          ],
+          "messageCounts": {
+            "total": 4,
+            "user": 2,
+            "assistant": 2,
+            "toolCalls": 0,
+            "toolResults": 0,
+            "errors": 0
+          },
+          "modelUsage": [
+            {
+              "provider": "openai",
+              "model": "gpt-5.1-codex",
+              "count": 2,
+              "totals": {
+                "input": 2421,
+                "output": 570,
+                "cacheRead": 19712,
+                "cacheWrite": 0,
+                "totalTokens": 22703,
+                "totalCost": 0.011190250000000002,
+                "inputCost": 0.0030262500000000003,
+                "outputCost": 0.0057,
+                "cacheReadCost": 0.002464,
+                "cacheWriteCost": 0,
+                "missingCostEntries": 0
+              }
+            }
+          ],
+          "latency": {
+            "count": 2,
+            "avgMs": 3083.5,
+            "p95Ms": 3311,
+            "minMs": 2856,
+            "maxMs": 3311
+          },
+          "input": 2421,
+          "output": 570,
+          "cacheRead": 19712,
+          "cacheWrite": 0,
+          "totalTokens": 22703,
+          "totalCost": 0.011190250000000002,
+          "inputCost": 0.0030262500000000003,
+          "outputCost": 0.0057,
+          "cacheReadCost": 0.002464,
+          "cacheWriteCost": 0,
+          "missingCostEntries": 0
+        },
+        "durationMs": 5466
+      },
+      {
+        "turn": 3,
+        "message": "There's a bug — when `leading` is true and the function is called rapidly, it fires on every call instead of only the first. The timer should prevent re-firing until the delay has elapsed. Fix it.",
+        "usage": {
+          "sessionId": "c54dd60d-3b4f-4c89-9e8d-7cd463839fa2",
+          "sessionFile": "/opt/nvme/home/shelven/.openclaw/agents/main/sessions/c54dd60d-3b4f-4c89-9e8d-7cd463839fa2.jsonl",
+          "firstActivity": 1773107189800,
+          "lastActivity": 1773107230956,
+          "durationMs": 41156,
+          "activityDates": [
+            "2026-03-10"
+          ],
+          "dailyBreakdown": [
+            {
+              "date": "2026-03-10",
+              "tokens": 37065,
+              "cost": 0.042563500000000004
+            }
+          ],
+          "dailyMessageCounts": [
+            {
+              "date": "2026-03-10",
+              "total": 6,
+              "user": 3,
+              "assistant": 3,
+              "toolCalls": 0,
+              "toolResults": 0,
+              "errors": 0
+            }
+          ],
+          "dailyLatency": [
+            {
+              "date": "2026-03-10",
+              "count": 3,
+              "avgMs": 12262.666666666666,
+              "p95Ms": 30621,
+              "minMs": 2856,
+              "maxMs": 30621
+            }
+          ],
+          "dailyModelUsage": [
+            {
+              "date": "2026-03-10",
+              "provider": "openai",
+              "model": "gpt-5.1-codex",
+              "tokens": 37065,
+              "cost": 0.042563500000000004,
+              "count": 3
+            }
+          ],
+          "messageCounts": {
+            "total": 6,
+            "user": 3,
+            "assistant": 3,
+            "toolCalls": 0,
+            "toolResults": 0,
+            "errors": 0
+          },
+          "modelUsage": [
+            {
+              "provider": "openai",
+              "model": "gpt-5.1-codex",
+              "count": 3,
+              "totals": {
+                "input": 4126,
+                "output": 3371,
+                "cacheRead": 29568,
+                "cacheWrite": 0,
+                "totalTokens": 37065,
+                "totalCost": 0.042563500000000004,
+                "inputCost": 0.005157500000000001,
+                "outputCost": 0.033710000000000004,
+                "cacheReadCost": 0.003696,
+                "cacheWriteCost": 0,
+                "missingCostEntries": 0
+              }
+            }
+          ],
+          "latency": {
+            "count": 3,
+            "avgMs": 12262.666666666666,
+            "p95Ms": 30621,
+            "minMs": 2856,
+            "maxMs": 30621
+          },
+          "input": 4126,
+          "output": 3371,
+          "cacheRead": 29568,
+          "cacheWrite": 0,
+          "totalTokens": 37065,
+          "totalCost": 0.042563500000000004,
+          "inputCost": 0.005157500000000001,
+          "outputCost": 0.033710000000000004,
+          "cacheReadCost": 0.003696,
+          "cacheWriteCost": 0,
+          "missingCostEntries": 0
+        },
+        "durationMs": 32783
+      },
+      {
+        "turn": 4,
+        "message": "Now write unit tests for this using Vitest. Cover: basic trailing debounce, leading edge mode, cancel method, rapid calls, and that the correct arguments are forwarded.",
+        "usage": {
+          "sessionId": "c54dd60d-3b4f-4c89-9e8d-7cd463839fa2",
+          "sessionFile": "/opt/nvme/home/shelven/.openclaw/agents/main/sessions/c54dd60d-3b4f-4c89-9e8d-7cd463839fa2.jsonl",
+          "firstActivity": 1773107189800,
+          "lastActivity": 1773107247067,
+          "durationMs": 57267,
+          "activityDates": [
+            "2026-03-10"
+          ],
+          "dailyBreakdown": [
+            {
+              "date": "2026-03-10",
+              "tokens": 50286,
+              "cost": 0.057454750000000006
+            }
+          ],
+          "dailyMessageCounts": [
+            {
+              "date": "2026-03-10",
+              "total": 8,
+              "user": 4,
+              "assistant": 4,
+              "toolCalls": 0,
+              "toolResults": 0,
+              "errors": 0
+            }
+          ],
+          "dailyLatency": [
+            {
+              "date": "2026-03-10",
+              "count": 4,
+              "avgMs": 12684.75,
+              "p95Ms": 30621,
+              "minMs": 2856,
+              "maxMs": 30621
+            }
+          ],
+          "dailyModelUsage": [
+            {
+              "date": "2026-03-10",
+              "provider": "openai",
+              "model": "gpt-5.1-codex",
+              "tokens": 50286,
+              "cost": 0.057454750000000006,
+              "count": 4
+            }
+          ],
+          "messageCounts": {
+            "total": 8,
+            "user": 4,
+            "assistant": 4,
+            "toolCalls": 0,
+            "toolResults": 0,
+            "errors": 0
+          },
+          "modelUsage": [
+            {
+              "provider": "openai",
+              "model": "gpt-5.1-codex",
+              "count": 4,
+              "totals": {
+                "input": 5255,
+                "output": 4583,
+                "cacheRead": 40448,
+                "cacheWrite": 0,
+                "totalTokens": 50286,
+                "totalCost": 0.057454750000000006,
+                "inputCost": 0.006568750000000001,
+                "outputCost": 0.04583,
+                "cacheReadCost": 0.005056,
+                "cacheWriteCost": 0,
+                "missingCostEntries": 0
+              }
+            }
+          ],
+          "latency": {
+            "count": 4,
+            "avgMs": 12684.75,
+            "p95Ms": 30621,
+            "minMs": 2856,
+            "maxMs": 30621
+          },
+          "input": 5255,
+          "output": 4583,
+          "cacheRead": 40448,
+          "cacheWrite": 0,
+          "totalTokens": 50286,
+          "totalCost": 0.057454750000000006,
+          "inputCost": 0.006568750000000001,
+          "outputCost": 0.04583,
+          "cacheReadCost": 0.005056,
+          "cacheWriteCost": 0,
+          "missingCostEntries": 0
+        },
+        "durationMs": 16113
+      },
+      {
+        "turn": 5,
+        "message": "Add JSDoc comments to the debounce function with @param, @returns, @example tags. Also explain the time complexity and memory usage.",
+        "usage": {
+          "sessionId": "c54dd60d-3b4f-4c89-9e8d-7cd463839fa2",
+          "sessionFile": "/opt/nvme/home/shelven/.openclaw/agents/main/sessions/c54dd60d-3b4f-4c89-9e8d-7cd463839fa2.jsonl",
+          "firstActivity": 1773107189800,
+          "lastActivity": 1773107255064,
+          "durationMs": 65264,
+          "activityDates": [
+            "2026-03-10"
+          ],
+          "dailyBreakdown": [
+            {
+              "date": "2026-03-10",
+              "tokens": 63786,
+              "cost": 0.0665115
+            }
+          ],
+          "dailyMessageCounts": [
+            {
+              "date": "2026-03-10",
+              "total": 10,
+              "user": 5,
+              "assistant": 5,
+              "toolCalls": 0,
+              "toolResults": 0,
+              "errors": 0
+            }
+          ],
+          "dailyLatency": [
+            {
+              "date": "2026-03-10",
+              "count": 5,
+              "avgMs": 11317.4,
+              "p95Ms": 30621,
+              "minMs": 2856,
+              "maxMs": 30621
+            }
+          ],
+          "dailyModelUsage": [
+            {
+              "date": "2026-03-10",
+              "provider": "openai",
+              "model": "gpt-5.1-codex",
+              "tokens": 63786,
+              "cost": 0.0665115,
+              "count": 5
+            }
+          ],
+          "messageCounts": {
+            "total": 10,
+            "user": 5,
+            "assistant": 5,
+            "toolCalls": 0,
+            "toolResults": 0,
+            "errors": 0
+          },
+          "modelUsage": [
+            {
+              "provider": "openai",
+              "model": "gpt-5.1-codex",
+              "count": 5,
+              "totals": {
+                "input": 6214,
+                "output": 5220,
+                "cacheRead": 52352,
+                "cacheWrite": 0,
+                "totalTokens": 63786,
+                "totalCost": 0.0665115,
+                "inputCost": 0.007767500000000001,
+                "outputCost": 0.0522,
+                "cacheReadCost": 0.0065439999999999995,
+                "cacheWriteCost": 0,
+                "missingCostEntries": 0
+              }
+            }
+          ],
+          "latency": {
+            "count": 5,
+            "avgMs": 11317.4,
+            "p95Ms": 30621,
+            "minMs": 2856,
+            "maxMs": 30621
+          },
+          "input": 6214,
+          "output": 5220,
+          "cacheRead": 52352,
+          "cacheWrite": 0,
+          "totalTokens": 63786,
+          "totalCost": 0.0665115,
+          "inputCost": 0.007767500000000001,
+          "outputCost": 0.0522,
+          "cacheReadCost": 0.0065439999999999995,
+          "cacheWriteCost": 0,
+          "missingCostEntries": 0
+        },
+        "durationMs": 7993
+      }
+    ]
+  }
+]

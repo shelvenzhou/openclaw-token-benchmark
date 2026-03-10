@@ -1,0 +1,82 @@
+[
+  {
+    "id": 1,
+    "from": "alice.chen@techcorp.com",
+    "to": "user@example.com",
+    "subject": "Q1 Budget Review — Action Required by Friday",
+    "date": "2026-03-09T09:15:00Z",
+    "read": false,
+    "flagged": true,
+    "body": "Hi,\n\nPlease review the attached Q1 budget spreadsheet and approve the revised allocations for the engineering team. We need sign-off by EOD Friday to stay on schedule for the board presentation.\n\nKey changes:\n- Cloud infrastructure increased by 18% due to new GPU cluster\n- Contractor budget reduced by $45K (two contracts ended)\n- Training budget carried over from Q4 ($12K unused)\n\nLet me know if you have questions.\n\nBest,\nAlice"
+  },
+  {
+    "id": 2,
+    "from": "bob.martinez@clientco.io",
+    "to": "user@example.com",
+    "subject": "Re: API Integration Timeline",
+    "date": "2026-03-09T08:42:00Z",
+    "read": false,
+    "flagged": false,
+    "body": "Thanks for the update. We're fine with the revised timeline (April 15 launch instead of April 1). Can you confirm the staging environment will be ready by March 20?\n\nAlso, our security team has a few questions about the OAuth flow — can we schedule a 30-min call this week?\n\nBob"
+  },
+  {
+    "id": 3,
+    "from": "noreply@github.com",
+    "to": "user@example.com",
+    "subject": "[openclaw/openclaw] PR #1847: Fix WebSocket reconnection race condition",
+    "date": "2026-03-09T07:30:00Z",
+    "read": false,
+    "flagged": false,
+    "body": "@devuser requested your review on PR #1847.\n\nChanges:\n- Fixed race condition in WebSocket reconnect logic where two concurrent reconnect attempts could deadlock the event loop\n- Added exponential backoff with jitter\n- Added regression test\n\nFiles changed: 3 (src/gateway/client.ts, src/gateway/reconnect.ts, test/gateway.reconnect.test.ts)\n+142 -38 lines"
+  },
+  {
+    "id": 4,
+    "from": "hr@company.com",
+    "to": "all-staff@company.com",
+    "subject": "Reminder: Annual Benefits Enrollment Opens Next Week",
+    "date": "2026-03-08T16:00:00Z",
+    "read": true,
+    "flagged": false,
+    "body": "Hi everyone,\n\nAnnual benefits enrollment opens March 15 and closes March 31. This year's changes include:\n- New dental plan option (Delta Dental PPO)\n- HSA contribution limit increased to $4,300\n- Vision coverage now includes LASIK discount\n\nPlease review your options at benefits.company.com. HR office hours are available Mon-Wed 2-4pm.\n\nThanks,\nHR Team"
+  },
+  {
+    "id": 5,
+    "from": "newsletter@weeklytech.com",
+    "to": "user@example.com",
+    "subject": "Weekly Tech Digest: AI Agents, Rust 2.0, and the Future of Edge Computing",
+    "date": "2026-03-08T14:00:00Z",
+    "read": false,
+    "flagged": false,
+    "body": "This Week in Tech:\n\n1. AI Agents Are Eating Software — A deep dive into how autonomous AI agents are replacing traditional SaaS workflows. Companies report 40% reduction in manual data processing tasks.\n\n2. Rust 2.0 Release Candidate — Major changes include async generators, improved trait system, and first-class WASM support. Migration guide available.\n\n3. Edge Computing Goes Mainstream — Cloudflare, Fastly, and Deno Deploy all announced GPU-at-edge offerings this week. What it means for AI inference latency.\n\n4. Open Source Spotlight: OpenClaw — The self-hosted AI assistant platform hits 10K GitHub stars. Full breakdown of the architecture.\n\nRead more at weeklytech.com/issue/342"
+  },
+  {
+    "id": 6,
+    "from": "security@company.com",
+    "to": "engineering@company.com",
+    "subject": "URGENT: Rotate API Keys — Vendor Breach Notification",
+    "date": "2026-03-09T10:05:00Z",
+    "read": false,
+    "flagged": true,
+    "body": "SECURITY NOTICE\n\nWe received notification that one of our third-party vendors (DataPipe Analytics) experienced a security breach. While our investigation is ongoing, as a precaution:\n\n1. Rotate all DataPipe API keys immediately\n2. Review access logs for the DataPipe integration (last 30 days)\n3. Report any suspicious activity to security@company.com\n\nAffected services: analytics dashboard, ETL pipeline, reporting module.\n\nPlease confirm completion of key rotation by replying to this email.\n\n— Security Team"
+  },
+  {
+    "id": 7,
+    "from": "calendar@google.com",
+    "to": "user@example.com",
+    "subject": "Reminder: 1:1 with Sarah (Engineering Manager) — Tomorrow 10:00 AM",
+    "date": "2026-03-09T06:00:00Z",
+    "read": true,
+    "flagged": false,
+    "body": "You have an upcoming event:\n\n1:1 with Sarah Chen\nTuesday, March 10, 2026 10:00 AM - 10:30 AM (PST)\nLocation: Zoom (link in calendar event)\n\nAgenda (shared doc):\n- Project status update\n- Hiring pipeline review\n- Q2 goals discussion"
+  },
+  {
+    "id": 8,
+    "from": "jira@atlassian.net",
+    "to": "user@example.com",
+    "subject": "[PROJ-2891] Bug: Memory leak in session cleanup — Assigned to you",
+    "date": "2026-03-08T22:30:00Z",
+    "read": false,
+    "flagged": false,
+    "body": "A new issue has been assigned to you:\n\nPROJ-2891: Memory leak in session cleanup\nPriority: High\nReporter: QA Team\nSprint: Sprint 47\n\nDescription:\nHeap usage grows ~50MB/hour in production gateway instances. Profiling shows WeakRef finalization callbacks are not firing for expired sessions. Likely related to the session map refactor in v2.14.\n\nReproduction: Run gateway under load (500+ concurrent sessions) for 4+ hours and monitor heap via --inspect."
+  }
+]

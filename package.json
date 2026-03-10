@@ -1,0 +1,18 @@
+{
+  "name": "openclaw-token-benchmark",
+  "version": "1.0.0",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "bench": "tsx run-all.ts",
+    "bench:scenario": "tsx run-all.ts --scenario",
+    "analyze": "tsx analyze.ts"
+  },
+  "dependencies": {
+    "tsx": "^4.19.0",
+    "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "@types/ws": "^8.5.0"
+  }
+}
